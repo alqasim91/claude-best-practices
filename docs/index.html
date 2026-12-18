@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Best Practices, in plain English</title>
+<meta name="description" content="Unofficial plain-English summaries of articles by the Claude Code team, each with a setup prompt and action items.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f4);--soft:light-dark(#555,#a9a9a9);--line:light-dark(#e4e4e4,#262626);--mint:#b8f5d0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:#0b0b0b;color:#f4f4f4;padding:56px 0 48px}
+header h1{font-size:clamp(36px,6vw,60px)}
+header p{color:#c9c9c9;max-width:40em;margin:16px 0 0;font-size:18px}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.how li{background:var(--mint);color:#0b0b0b;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+main{padding:40px 0 56px}
+main h2{font-size:28px;margin-bottom:18px}
+.cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.card{border:1px solid var(--line);border-top:6px solid var(--mint);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:22px}
+.meta{color:var(--soft);font-size:14px;margin:0}
+.card p.one{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.btn.go{background:#0b0b0b;color:var(--mint);border-color:#0b0b0b}
+.empty{color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--soft);font-size:14px}
+footer p{margin:0 0 6px}
+</style></head><body>
+
+<header><div class="wrap">
+  <h1>Claude Best Practices</h1>
+  <p>Articles by Anthropic's Claude Code team, summed up in plain English for everyday users. Each one links to the original and ends with steps you can take today.</p>
+  <ul class="how"><li>Read the summary</li><li>Paste one setup prompt</li><li>Tick the action items</li></ul>
+</div></header>
+
+<main><div class="wrap">
+  <h2>Articles</h2>
+  <div class="cards" id="cards"><p class="empty">Loading the list…</p></div>
+</div></main>
+
+<footer><div class="wrap">
+  <p>Unofficial. Not made, endorsed or reviewed by Anthropic, and not affiliated with Anthropic. Summaries are in our own words; the original articles are the source of truth.</p>
+  <p><a href="https://github.com/alqasim91/claude-best-practices">Source on GitHub</a> · Created by Alqasim Shabana</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const fmt=d=>new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"});
+const box=document.getElementById("cards");
+fetch("articles.json",{cache:"no-store"}).then(r=>r.json()).then(data=>{
+ const list=(data.articles||[]).filter(a=>a.status==="published");
+ if(!list.length){box.innerHTML='<p class="empty">No articles yet.</p>';return}
+ box.innerHTML=list.map(a=>`<article class="card">
+  <h3>${esc(a.title)}</h3>
+  <p class="meta">${esc(a.author)} · ${esc(fmt(a.published))}</p>
+  <p class="one">${esc(a.one_line)}</p>
+  <div class="acts">
+   <a class="btn go" href="articles/${esc(a.slug)}/">Open summary</a>
+   <a class="btn" href="${esc(a.url)}">Original article</a>
+  </div></article>`).join("");
+}).catch(()=>{box.innerHTML='<p class="empty">Couldn\'t load the list. See the <a href="https://github.com/alqasim91/claude-best-practices">README on GitHub</a>.</p>'});
+}
+</script>
+</body></html>

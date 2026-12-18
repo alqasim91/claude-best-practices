@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rethinking Claude Code best practices, in plain English</title>
+<meta name="description" content="A one-page plain-English summary of Rethinking Claude Code best practices by Lydia Hallie: what changed, one setup prompt and five action items.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f4);--soft:light-dark(#555,#a9a9a9);--line:light-dark(#e4e4e4,#262626);--mint:#b8f5d0;--mintInk:#0b0b0b;--acc:light-dark(#0b0b0b,#b8f5d0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre{overflow-x:auto}code{overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px;font-size:14px}
+.top a{font-weight:600;text-decoration:none}.top span{color:var(--soft)}
+header.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:72vh}
+.left{padding:48px 40px 40px max(20px,calc((100vw - 1240px)/2 + 20px));display:flex;flex-direction:column;justify-content:center;gap:20px}
+.left h1{font-size:clamp(32px,5vw,52px)}
+.src{color:var(--soft);font-size:15px;margin:0}
+.src a{font-weight:600;color:var(--ink)}
+.lead{font-size:18px;max-width:34em;margin:0}
+.right{background:var(--mint);color:var(--mintInk);padding:48px max(20px,calc((100vw - 1240px)/2 + 20px)) 40px 40px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.right h2{font-size:clamp(26px,3.4vw,38px)}
+.right p{margin:0;max-width:32em}
+.right code{background:rgb(0 0 0/.08);padding:1px 5px;border-radius:4px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.steps li{background:#0b0b0b;color:#b8f5d0;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+pre{background:#0b0b0b;color:#eafff1;border-radius:14px;padding:18px;margin:0;font:13.5px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.copyrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid #0b0b0b;background:#0b0b0b;color:#b8f5d0;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.right button:focus-visible{outline-color:#0b0b0b}
+.note{font-size:14px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 32px}
+.item h3{font-size:20px;margin-bottom:6px}
+.item p{margin:0;color:var(--soft)}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:14px}
+.bar span.t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bar span.t i{display:block;height:100%;background:var(--acc)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.list li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.list input{width:24px;height:24px;margin:2px 10px;accent-color:#0b0b0b}
+.list b{font-family:"Space Grotesk",sans-serif;font-size:19px;display:block}
+.list span{color:var(--soft)}
+.list li.done b{text-decoration:line-through;opacity:.6}
+.list code{background:var(--line);padding:1px 6px;border-radius:5px;font-size:14px}
+.count{font-size:15px;color:var(--soft);margin:-12px 0 16px}
+.rule{font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,3vw,30px);line-height:1.2;max-width:28em;margin:0}
+footer{padding:28px 0 48px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:0 0 6px}
+@media(max-width:820px){header.hero{grid-template-columns:minmax(0,1fr)}.left,.right{padding:36px 20px}}
+</style></head><body>
+
+<nav class="top" aria-label="Site"><div class="wrap"><a href="../../">&larr; All articles</a><span>Claude Best Practices</span></div></nav>
+
+<header class="hero">
+  <div class="left">
+    <p class="src">Summary of <a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices</a> by Lydia Hallie, December 16, 2026</p>
+    <h1>Good results now come from your setup, not your prompts</h1>
+    <p class="lead">Claude Code can work for hours on its own, so you're no longer there to approve every step. Your setup does that job instead: its safety checks, its block rules and automatic tests.</p>
+  </div>
+  <div class="right">
+    <h2>Run it once, and every project gets it</h2>
+    <ul class="steps"><li>Open Claude Code</li><li>Any folder</li><li>Paste, then review</li></ul>
+    <p>One session is enough. Claude Code reads <code>~/.claude</code> in every local project, so all your projects pick it up from their next session.</p>
+    <pre id="prompt">Set up my global Claude Code config in ~/.claude, based on this article: https://claude.dev/blog/rethinking-claude-code-best-practices/
+1. In ~/.claude/settings.json: make auto mode my default, add deny rules for .env files, SSH keys and git commands that erase work, and turn on the sandbox. Use patterns that work from a global settings file, and keep "$defaults" in any auto mode lists.
+2. Ask me where my projects live, read the CLAUDE.md in each project, move lines that all of them share into ~/.claude/CLAUDE.md, and show me the changes before you save anything.</pre>
+    <div class="copyrow"><button id="copy" type="button">Copy prompt</button><span class="note" id="cnote" aria-live="polite"></span></div>
+    <p class="note">The sandbox works on Mac, Linux and WSL2. Native Windows has none.</p>
+  </div>
+</header>
+
+<section><div class="wrap">
+  <h2>What changed</h2>
+  <div class="grid" id="changes"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The one question</h2>
+  <p class="rule">If Claude gets this wrong once, can you undo it? If yes, let the model handle it. If no, set a hard rule.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Your action items</h2>
+  <p style="margin:-12px 0 20px">After you run the prompt above, which already sets auto mode, blocks what you can't undo and moves shared rules to one place.</p>
+  <p class="count" id="count"></p>
+  <ul class="list" id="todo"></ul>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Plain-English summary in our own words. Read the full article at <a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">claude.dev</a>. Text version: <a href="https://github.com/alqasim91/claude-best-practices/blob/main/articles/rethinking-claude-code-best-practices.md">on GitHub</a>.</p>
+  <p>Unofficial. Not made, endorsed or reviewed by Anthropic, and not affiliated with Anthropic. Created by Alqasim Shabana.</p>
+</div></footer>
+
+<script>
+{
+const changes=[
+ ["Shorter instructions","A CLAUDE.md full of IMPORTANT and NEVER can now backfire: Claude applies loud rules where you didn't mean them. Keep only what Claude can't see in your code, and say why each rule exists."],
+ ["Auto mode","A second AI model checks risky commands for you, so you stop approving every step. It lowers the risk, it doesn't remove it.",true],
+ ["Hard limits","For anything you can't undo, like erasing work or reading a password file, set a block rule rather than asking nicely."],
+ ["Tests decide done","Claude writes the tests for the result before building. You read those tests, so you agree on what finished means."],
+ ["A second Claude reviews","A fresh session, not the one that wrote the code, checks the work."],
+ ["One coordinator","One main session hands work to smaller ones in the cloud, the same idea as <a href=\"https://github.com/alqasim91/claude-orchestration-modules\">orchestration modules</a>."]
+];
+const todo=[
+ ["Trim your CLAUDE.md files","Type <code>/doctor prompt-audit</code> in Claude Code and remove what it flags. It changes nothing until you approve."],
+ ["Clear old approvals","Type <code>/permissions</code> and delete old \"don't ask again\" rules. Specific ones skip auto mode's check completely."],
+ ["Define done first","For each feature, ask Claude to write the tests before it builds, and read those tests yourself."],
+ ["Get a second opinion","Run <code>/code-review</code> in a fresh session before you accept a big change."],
+ ["Run long jobs in the cloud","Use <code>claude --cloud \"your task\"</code>. It keeps going when your laptop is closed, and your passwords and keys stay out of reach. Needs Pro or higher."]
+];
+const KEY="cbp-rethinking-claude-code-best-practices";
+const $=id=>document.getElementById(id);
+$("changes").innerHTML=changes.map(([h,p,s])=>`<div class="item"><h3>${h}</h3><p>${p}</p>${s?`<div class="bars"><div class="bar">Auto mode<span class="t"><i style="width:89%"></i></span><b>89%</b></div><div class="bar">People<span class="t"><i style="width:14%"></i></span><b>14%</b></div></div><p style="margin-top:8px;font-size:14px">Caught a planted dangerous command in the article's test</p>`:""}</div>`).join("");
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const draw=()=>{
+ $("todo").innerHTML=todo.map(([h,p],i)=>`<li class="${done[i]?"done":""}"><input type="checkbox" id="t${i}" ${done[i]?"checked":""}><label for="t${i}"><b>${h}</b><span>${p}</span></label></li>`).join("");
+ const n=Object.values(done).filter(Boolean).length;
+ $("count").textContent=`${n} of ${todo.length} done`;
+};
+draw();
+$("todo").addEventListener("change",e=>{const i=e.target.id.slice(1);done[i]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}draw();$("t"+i).focus()});
+$("copy").addEventListener("click",()=>{
+ navigator.clipboard.writeText($("prompt").textContent).then(()=>{$("cnote").textContent="Copied. Paste it into Claude Code."},()=>{$("cnote").textContent="Couldn't copy. Select the text above instead."});
+});
+}
+</script>
+</body></html>

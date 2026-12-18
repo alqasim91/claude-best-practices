@@ -1,0 +1,20 @@
+{
+  "about": "Articles by the Claude Code team that this repository covers. One entry per article, newest first. A weekly check compares the blog with the url fields below to find new articles.",
+  "sources": [
+    "https://claude.dev/blog/"
+  ],
+  "articles": [
+    {
+      "slug": "rethinking-claude-code-best-practices",
+      "title": "Rethinking Claude Code best practices",
+      "author": "Lydia Hallie",
+      "published": "2026-12-16",
+      "added": "2026-12-18",
+      "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+      "one_line": "Good results now come from how you set up Claude Code, not from how you word your prompts.",
+      "summary_file": "articles/rethinking-claude-code-best-practices.md",
+      "page": "https://alqasim91.github.io/claude-best-practices/articles/rethinking-claude-code-best-practices/",
+      "status": "published"
+    }
+  ]
+}
