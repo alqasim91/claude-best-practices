@@ -5,6 +5,18 @@
   ],
   "articles": [
     {
+      "slug": "which-claude-model-should-you-build-with",
+      "title": "Which Claude model should you build with? Fable, Opus, Sonnet, or Haiku",
+      "author": "Addy Osmani",
+      "published": "2026-11-09",
+      "added": "2026-12-19",
+      "url": "https://claude.dev/blog/which-claude-model-should-you-build-with/",
+      "one_line": "Start most work on Opus at medium effort, move down to Sonnet or Haiku for scoped and high-volume jobs, up to Fable for the hardest, and turn effort up before you change models.",
+      "summary_file": "articles/which-claude-model-should-you-build-with.md",
+      "page": "https://alqasim91.github.io/claude-best-practices/articles/which-claude-model-should-you-build-with/",
+      "status": "draft"
+    },
+    {
       "slug": "rethinking-claude-code-best-practices",
       "title": "Rethinking Claude Code best practices",
       "author": "Lydia Hallie",

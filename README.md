@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/articles-1-0b0b0b" alt="1 article">
+  <img src="https://img.shields.io/badge/articles-2-0b0b0b" alt="2 articles">
   <img src="https://img.shields.io/badge/source-Claude%20Code%20team-b8f5d0" alt="Source: Claude Code team">
   <img src="https://img.shields.io/badge/license-CC%20BY%204.0-58a08c" alt="License CC BY 4.0">
   <img src="https://img.shields.io/badge/status-unofficial-8c78c8" alt="Unofficial">
@@ -31,6 +31,7 @@ Newest first.
 
 | Article | In one line | Read |
 |---|---|---|
+| **[Which Claude model should you build with?](https://claude.dev/blog/which-claude-model-should-you-build-with/)**<br><sub>Addy Osmani · Nov 9, 2026</sub> | Start on Opus, move down to Sonnet or Haiku for scoped and high-volume jobs, up to Fable for the hardest. Includes my Sonnet-first setup with an Opus plan review. | [Summary](articles/which-claude-model-should-you-build-with.md) · [Visual page](https://alqasim91.github.io/claude-best-practices/articles/which-claude-model-should-you-build-with/) · [Original](https://claude.dev/blog/which-claude-model-should-you-build-with/) |
 | **[Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)**<br><sub>Lydia Hallie · Dec 16, 2026</sub> | Good results now come from how you set up Claude Code, not from how you word your prompts. | [Summary](articles/rethinking-claude-code-best-practices.md) · [Visual page](https://alqasim91.github.io/claude-best-practices/articles/rethinking-claude-code-best-practices/) · [Original](https://claude.dev/blog/rethinking-claude-code-best-practices/) |
 
 ## How each summary is laid out

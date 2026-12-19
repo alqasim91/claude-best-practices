@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Claude model should you build with?, in plain English</title>
+<meta name="description" content="A one-page plain-English summary of Which Claude model should you build with? by Addy Osmani: which model for which job, one setup prompt, five action items, and a Sonnet-first setup with an Opus plan review.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f4);--soft:light-dark(#555,#a9a9a9);--line:light-dark(#e4e4e4,#262626);--mint:#b8f5d0;--mintInk:#0b0b0b;--acc:light-dark(#0b0b0b,#b8f5d0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre{overflow-x:auto}code{overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px;font-size:14px}
+.top a{font-weight:600;text-decoration:none}.top span{color:var(--soft)}
+header.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:72vh}
+.left{padding:48px 40px 40px max(20px,calc((100vw - 1240px)/2 + 20px));display:flex;flex-direction:column;justify-content:center;gap:20px}
+.left h1{font-size:clamp(32px,5vw,52px)}
+.src{color:var(--soft);font-size:15px;margin:0}
+.src a{font-weight:600;color:var(--ink)}
+.lead{font-size:18px;max-width:34em;margin:0}
+.right{background:var(--mint);color:var(--mintInk);padding:48px max(20px,calc((100vw - 1240px)/2 + 20px)) 40px 40px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.right h2{font-size:clamp(26px,3.4vw,38px)}
+.right p{margin:0;max-width:32em}
+.right code{background:rgb(0 0 0/.08);padding:1px 5px;border-radius:4px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.steps li{background:#0b0b0b;color:#b8f5d0;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+pre{background:#0b0b0b;color:#eafff1;border-radius:14px;padding:18px;margin:0;font:13.5px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.copyrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid #0b0b0b;background:#0b0b0b;color:#b8f5d0;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.right button:focus-visible{outline-color:#0b0b0b}
+.note{font-size:14px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 32px}
+.item h3{font-size:20px;margin-bottom:6px}
+.item p{margin:0;color:var(--soft)}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:14px}
+.bar span.t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bar span.t i{display:block;height:100%;background:var(--acc)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.list li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.list input{width:24px;height:24px;margin:2px 10px;accent-color:#0b0b0b}
+.list b{font-family:"Space Grotesk",sans-serif;font-size:19px;display:block}
+.list span{color:var(--soft)}
+.list li.done b{text-decoration:line-through;opacity:.6}
+.list code{background:var(--line);padding:1px 6px;border-radius:5px;font-size:14px}
+.count{font-size:15px;color:var(--soft);margin:-12px 0 16px}
+.rule{font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,3vw,30px);line-height:1.2;max-width:28em;margin:0}
+footer{padding:28px 0 48px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:0 0 6px}
+@media(max-width:820px){header.hero{grid-template-columns:minmax(0,1fr)}.left,.right{padding:36px 20px}}
+.mine button:focus-visible{outline-color:#0b0b0b}
+.lead code,.order code,.diff code{background:var(--line);padding:1px 6px;border-radius:5px;font-size:14px}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.model{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.model.pick{border:2px solid var(--acc)}
+.model h3{font-size:22px}
+.model .tag{font-size:13px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.model p{margin:0;color:var(--soft);font-size:15px}
+.model .price{color:var(--ink);font-weight:600}
+.order{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;counter-reset:o}
+.order li{counter-increment:o;border-top:3px solid var(--acc);padding-top:12px}
+.order li::before{content:counter(o);font-family:"Space Grotesk",sans-serif;font-size:32px;font-weight:700;display:block}
+.order b{font-family:"Space Grotesk",sans-serif;font-size:19px;display:block}
+.order span{color:var(--soft)}
+.mine{background:var(--mint);color:var(--mintInk)}
+.mine h2,.mine h3{color:var(--mintInk)}
+.mine .label{display:inline-block;background:#0b0b0b;color:#b8f5d0;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:14px}
+.mine p{max-width:44em}
+.mine code{background:rgb(0 0 0/.08);padding:1px 5px;border-radius:4px}
+.flow{list-style:none;margin:24px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.flow li{background:#0b0b0b;color:#eafff1;border-radius:14px;padding:14px;font-size:15px}
+.flow li b{display:block;color:#b8f5d0;font-family:"Space Grotesk",sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.diff{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px}
+.diff h3{font-size:19px;margin-bottom:6px}
+.diff p{margin:0;color:var(--soft)}
+</style></head><body>
+
+<nav class="top" aria-label="Site"><div class="wrap"><a href="../../">&larr; All articles</a><span>Claude Best Practices</span></div></nav>
+
+<header class="hero">
+  <div class="left">
+    <p class="src">Summary of <a href="https://claude.dev/blog/which-claude-model-should-you-build-with/">Which Claude model should you build with?</a> by Addy Osmani, November 9, 2026</p>
+    <h1>Start on Opus, then move down or up</h1>
+    <p class="lead">Opus at <code>medium</code> effort fits most work. Move down to Sonnet or Haiku for scoped and high-volume jobs, up to Fable for the hardest. And turn the effort dial before you change models.</p>
+  </div>
+  <div class="right">
+    <h2>Put the busywork on a cheaper model</h2>
+    <ul class="steps"><li>Open Claude Code</li><li>Any folder</li><li>Paste, then review</li></ul>
+    <p>This adds two Haiku helpers to <code>~/.claude/agents</code>, so searching files and reading logs stop running on your main model in every project.</p>
+    <pre id="prompt">Set up low-cost helper subagents in ~/.claude/agents, based on this article: https://claude.dev/blog/which-claude-model-should-you-build-with/
+1. Create an Explore subagent (name: Explore) with model: haiku and only the Read, Grep and Glob tools, so searching my files doesn't run on my main model.
+2. Create a log-reader subagent with model: haiku and only the Read, Grep and Glob tools. It reads test output and logs and reports, for each failure, the file, the test name and the first error line. It never edits files.
+3. Show me both files before you save them.</pre>
+    <div class="copyrow"><button class="copy" data-for="prompt" type="button">Copy prompt</button><span class="note" aria-live="polite"></span></div>
+    <p class="note">A subagent named Explore replaces the built-in one. New agent files load within seconds, no restart.</p>
+  </div>
+</header>
+
+<section><div class="wrap">
+  <h2>Which model for which job</h2>
+  <div class="models" id="models"></div>
+  <p style="margin-top:16px;color:var(--soft);font-size:14px">List prices per million tokens, input / output. All four read up to 1 million tokens at once.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>When results fall short</h2>
+  <ol class="order">
+    <li><b>Let it check its own work</b><span>Give Claude a test, build or script to run. This often helps more than extra effort, for less.</span></li>
+    <li><b>Raise effort one step</b><span><code>/effort high</code> from <code>medium</code>. Past <code>high</code>, one more step can cost as much as a bigger model.</span></li>
+    <li><b>Move up a model</b><span>Start the bigger model at a lower effort than you were using on the smaller one.</span></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What changed</h2>
+  <div class="grid" id="changes"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Your action items</h2>
+  <p style="margin:-12px 0 20px">After you run the prompt above, which already moves file searching and log reading onto Haiku.</p>
+  <p class="count" id="count"></p>
+  <ul class="list" id="todo"></ul>
+</div></section>
+
+<section class="mine"><div class="wrap">
+  <span class="label">Alqasim's own setup, not from the article</span>
+  <h2>My setup: Sonnet first, Opus reviews the plan</h2>
+  <p style="margin-top:16px">I used to run Opus in my main chat. It worked fine, but as I took on more projects it became a bottleneck, and every small question spent Opus tokens. Now Sonnet does almost everything, and Opus checks the plan once, right after I confirm it and before any code is written.</p>
+  <ol class="flow">
+    <li><b>Step 1</b>Plan the work with Sonnet in the main chat</li>
+    <li><b>Step 2</b>You confirm the plan</li>
+    <li><b>Step 3</b>Sonnet sends it to a read-only plan-reviewer on Opus</li>
+    <li><b>Step 4</b>Opus reports bugs, risks and better options</li>
+    <li><b>Step 5</b>You pick the fixes, Sonnet updates the plan and builds</li>
+  </ol>
+  <p>Small plans (one file, three steps or fewer, or a quick fix) skip the review. It's built from a subagent file with <code>model: opus</code>, which wins over the general subagent default, plus a rule in <code>~/.claude/CLAUDE.md</code>. The reviewer gets only Read, Grep and Glob, so it can't change files.</p>
+  <h3 style="font-size:22px;margin:28px 0 12px">Paste this into Claude Code once</h3>
+  <pre id="mysetup">Set up my "Sonnet first, Opus reviews the plan" workflow in my global Claude Code config. Show me every change before you save it.
+
+1. In ~/.claude/settings.json, set "model" to "sonnet". Keep everything else as it is.
+
+2. Create ~/.claude/agents/plan-reviewer.md with exactly this content:
+
+---
+name: plan-reviewer
+description: Reviews a confirmed implementation plan before any code is written, and reports bugs, risks and better options. Use right after the user confirms a plan that isn't small.
+tools: Read, Grep, Glob
+model: opus
+---
+
+You review a plan the user has already confirmed. You never write or edit files.
+Read the plan you're given and the files it names, then report, most serious first:
+1. Bugs: steps that won't work as written, wrong assumptions about the code, missing steps.
+2. Risks: anything that could lose data, break something that works today, or be hard to undo.
+3. Better options: a simpler or safer way to reach the same result.
+4. Checks: how the work should be tested before it's called done.
+Keep it short. If the plan is sound, say "No changes needed". Don't rewrite the whole plan.
+
+3. Add this section to ~/.claude/CLAUDE.md:
+
+## Plan review by Opus
+After I confirm a plan, and before you write or change any code:
+- If the plan is small (one file, three steps or fewer, or a quick fix), skip the review and start.
+- Otherwise, send the full confirmed plan to the plan-reviewer subagent. It runs on Opus and only reads.
+- Show me its findings as a short list and say which ones you'd apply.
+- Apply only the fixes I agree to, then build.
+- If I say "skip review", skip it for that plan.
+
+4. Check that the CLAUDE_CODE_SUBAGENT_MODEL_FORCE environment variable isn't turned on, because it would make the reviewer ignore model: opus.</pre>
+  <div class="copyrow" style="margin-top:14px"><button class="copy" data-for="mysetup" type="button">Copy setup</button><span class="note" aria-live="polite"></span></div>
+  <p class="note" style="margin-top:12px">To check it works, confirm a plan of four steps or more and watch for the plan-reviewer running before any file changes.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Where my setup and the article differ</h2>
+  <div class="diff">
+    <div><h3>The article's default is Opus</h3><p>It suggests Sonnet for chat and well-scoped work, which is most of what I do. For migrations, performance work or architecture it would start on Opus or Fable, so for those I switch with <code>/model</code>.</p></div>
+    <div><h3>Code edits stay on Sonnet</h3><p>The article keeps edits on the stronger model. Mine is close to the <code>opusplan</code> setting, which it says to measure first. Opus doesn't see the finished code, so I still run tests and a <code>/code-review</code> in a fresh session.</p></div>
+    <div><h3>Pairings aren't a sure saving</h3><p>In the article's tests, cheap-model-plus-advisor pairings didn't clearly beat the cheap model alone. So compare a few real tasks with <code>/usage</code> instead of assuming.</p></div>
+    <div><h3>Where they agree</h3><p>Keep the expensive model's context lean and let it focus on decisions. The reviewer sees only the plan and the files it names, and hands back a short answer.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Plain-English summary in our own words. Read the full article at <a href="https://claude.dev/blog/which-claude-model-should-you-build-with/">claude.dev</a>. Text version: <a href="https://github.com/alqasim91/claude-best-practices/blob/main/articles/which-claude-model-should-you-build-with.md">on GitHub</a>.</p>
+  <p>Unofficial. Not made, endorsed or reviewed by Anthropic, and not affiliated with Anthropic. Created by Alqasim Shabana.</p>
+</div></footer>
+
+<script>
+{
+const models=[
+ ["Haiku 5.5","Fastest, cheapest","Sorting, tagging and pulling data out of text at volume. Helpers that search files and read logs.","$0.10 / $0.50"],
+ ["Sonnet 5.5","Fast, well-scoped","Chat, bug fixes, features built from a clear spec, everyday documents and slides.","$2 / $10"],
+ ["Opus 5.5","Start here","Everyday engineering, debugging, bigger features, computer use. The pick when you're not sure.","$4 / $20",true],
+ ["Fable 5.2","Hardest work","Major refactors, migrations, architecture, deep research, long unattended runs.","$8 / $40"]
+];
+const changes=[
+ ["Cost per finished task","Price per token misleads. A bigger model can finish with fewer tokens, and a few hard tasks carry most of the bill: in one test, 2 of 20 problems made up 43% of the spend."],
+ ["Cheap helpers","Subagents that search files, read logs or summarize run on Haiku or Sonnet. Code edits and judgment calls stay on the main model."],
+ ["Switch at a break","Each model keeps its own cache, so the first turn on a new one pays full price. Run /compact first, or start fresh with a short written plan."],
+ ["A lead and many workers","For jobs too big for one conversation, a strong lead splits the work among cheaper workers. Opus leading up to 25 Sonnet workers cost about a third less, same score."]
+];
+const todo=[
+ ["Match the model to the job","Type <code>/model</code> and pick from the cards above. <code>Enter</code> saves it as your default, <code>s</code> uses it for this session only."],
+ ["Let Claude check its own work first","Before reaching for a bigger model, give it a test, build or script it can run."],
+ ["Turn effort up before switching","Type <code>/effort high</code>, and <code>/effort status</code> to see the level. Past <code>high</code>, try the next model up at a lower effort."],
+ ["Switch at a break","Run <code>/compact</code> before you change models, or start a fresh session with a short written plan."],
+ ["Test before changing your default","Run one real task on two models with <code>/model</code> and compare <code>/usage</code>. Do it before making <code>opusplan</code> or any mix your default."]
+];
+const KEY="cbp-which-claude-model-should-you-build-with";
+const $=id=>document.getElementById(id);
+$("models").innerHTML=models.map(([n,t,p,price,pick])=>`<div class="model${pick?" pick":""}"><span class="tag">${t}</span><h3>${n}</h3><p>${p}</p><p class="price">${price}</p></div>`).join("");
+$("changes").innerHTML=changes.map(([h,p])=>`<div class="item"><h3>${h}</h3><p>${p}</p></div>`).join("");
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const draw=()=>{
+ $("todo").innerHTML=todo.map(([h,p],i)=>`<li class="${done[i]?"done":""}"><input type="checkbox" id="t${i}" ${done[i]?"checked":""}><label for="t${i}"><b>${h}</b><span>${p}</span></label></li>`).join("");
+ const n=Object.values(done).filter(Boolean).length;
+ $("count").textContent=`${n} of ${todo.length} done`;
+};
+draw();
+$("todo").addEventListener("change",e=>{const i=e.target.id.slice(1);done[i]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}draw();$("t"+i).focus()});
+document.querySelectorAll("button.copy").forEach(b=>b.addEventListener("click",()=>{
+ const note=b.nextElementSibling;
+ navigator.clipboard.writeText($(b.dataset.for).textContent).then(()=>{note.textContent="Copied. Paste it into Claude Code."},()=>{note.textContent="Couldn't copy. Select the text above instead."});
+}));
+}
+</script>
+</body></html>
