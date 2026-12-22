@@ -5,6 +5,18 @@
   ],
   "articles": [
     {
+      "slug": "getting-the-most-out-of-opus-5-6",
+      "title": "Getting the most out of Opus 5.6",
+      "author": "Addy Osmani",
+      "published": "2026-12-21",
+      "added": "2026-12-22",
+      "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+      "one_line": "Hand Opus 5.6 bigger jobs with a way to check them, show it pictures, and say how much testing you want.",
+      "summary_file": "articles/getting-the-most-out-of-opus-5-6.md",
+      "page": "https://alqasim91.github.io/claude-best-practices/articles/getting-the-most-out-of-opus-5-6/",
+      "status": "draft"
+    },
+    {
       "slug": "which-claude-model-should-you-build-with",
       "title": "Which Claude model should you build with? Fable, Opus, Sonnet, or Haiku",
       "author": "Addy Osmani",

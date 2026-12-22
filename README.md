@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/articles-2-0f0d0a" alt="2 articles">
+  <img src="https://img.shields.io/badge/articles-3-0f0d0a" alt="3 articles">
   <img src="https://img.shields.io/badge/source-Claude%20Code%20team-d9b56f" alt="Source: Claude Code team">
   <img src="https://img.shields.io/badge/license-CC%20BY%204.0-58a08c" alt="License CC BY 4.0">
   <img src="https://img.shields.io/badge/status-unofficial-8c78c8" alt="Unofficial">
@@ -31,6 +31,7 @@ Newest first.
 
 | Article | In one line | Read |
 |---|---|---|
+| **[Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)**<br><sub>Addy Osmani · Dec 21, 2026</sub> | Hand Opus 5.6 bigger jobs with a way to check them, show it pictures, and say how much testing you want. | [Summary](articles/getting-the-most-out-of-opus-5-6.md) · [Visual page](https://alqasim91.github.io/claude-best-practices/articles/getting-the-most-out-of-opus-5-6/) · [Original](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) |
 | **[Which Claude model should you build with?](https://claude.dev/blog/which-claude-model-should-you-build-with/)**<br><sub>Addy Osmani · Nov 9, 2026</sub> | Start on Opus, move down to Sonnet or Haiku for scoped and high-volume jobs, up to Fable for the hardest. Includes my Sonnet-first setup with an Opus plan review. | [Summary](articles/which-claude-model-should-you-build-with.md) · [Visual page](https://alqasim91.github.io/claude-best-practices/articles/which-claude-model-should-you-build-with/) · [Original](https://claude.dev/blog/which-claude-model-should-you-build-with/) |
 | **[Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/)**<br><sub>Lydia Hallie · Dec 16, 2026</sub> | Good results now come from how you set up Claude Code, not from how you word your prompts. | [Summary](articles/rethinking-claude-code-best-practices.md) · [Visual page](https://alqasim91.github.io/claude-best-practices/articles/rethinking-claude-code-best-practices/) · [Original](https://claude.dev/blog/rethinking-claude-code-best-practices/) |
 
