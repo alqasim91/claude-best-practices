@@ -9,7 +9,28 @@
 
 This is a plain-English summary in our own words. Read the original for the full details.
 
-## In one minute
+## Your AI built it. Who told it to test it?
+
+Have you ever built an app with Claude or another AI agent, then opened it and found something broken? It's common. You told the AI to build. Often, nobody told it to test, or what to test.
+
+### My answer: Better Build
+
+*My own tool, not from the article.*
+
+I built [Better Build](https://claude.ai/artifact/5RS9LwHJy6Xhagns2SASLX) to make this easy. Start with an idea, and it suggests features and turns your answers into a build prompt, split into phases. Each phase says what "done" means and suggests up to 5 tests. Change the tests, or add your own. Better Build writes the checks. You and your coding tool run them. It needs a Claude sign-in.
+
+How a session goes (the [visual page](https://alqasim91.github.io/claude-best-practices/articles/how-the-claude-code-team-thinks-about-verification/) plays it as a simulation):
+
+1. Start with your idea, or pick a template.
+2. List what the app should do. AI Suggest can add ideas.
+3. It asks about the gaps in your idea.
+4. You approve the plan before any prompt is written.
+5. Each phase says what "done" means, in results you can see.
+6. Add your own tests. They're copied with the prompt, so you and your coding tool can check them.
+
+## What Anthropic's Claude Code team does
+
+Anthropic's Claude Code team works on the same principle. The article doesn't mention Better Build.
 
 The Claude Code team doesn't take "done" on trust. Claude runs its change and shows the result, and people judge that evidence. About 90% of the team's code is written and reviewed by Claude.
 
@@ -77,7 +98,7 @@ If you can't tell what "done" means for a feature, ask me before you write the p
 
 From the article: run the real thing, show proof, stop after three tries, don't dodge a failing check. From my Better Build: phases you check one at a time, "Done when", wrong input, earlier parts still working, and tests for each phase.
 
-Want it done step by step? [Better Build](https://claude.ai/artifact/5RS9LwHJy6Xhagns2SASLX), my own tool, asks you about your app and writes a phased build prompt, with a "Done when" list and 3 to 5 tests you can try in each phase. It needs a Claude sign-in.
+[Better Build](https://claude.ai/artifact/5RS9LwHJy6Xhagns2SASLX), above, does this step by step.
 
 ## Watch it
 

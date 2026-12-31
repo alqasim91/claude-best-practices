@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How the Claude Code team thinks about verification, in plain English</title>
-<meta name="description" content="A one-page plain-English summary of How the Claude Code team thinks about verification by Addy Osmani: what changed, a setup prompt, action items and a prompt for planning an app.">
+<meta name="description" content="Built an app with AI and it broke? Tell it what to test. My own tool, Better Build, writes the checks. Plus a plain-English summary of How the Claude Code team thinks about verification by Addy Osmani.">
 <style>
 :root{color-scheme:dark;--bg:#0f0d0a;--bg2:#16130e;--card:rgba(240,230,210,.035);--ink:#c8bda9;--head:#f5ecd7;--soft:#a89e8a;--faint:#8a8172;--line:rgba(240,230,210,.14);--gold:#d9b56f;--goldDark:#a9812e;--serif:ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -75,6 +75,12 @@ footer p{margin:0 0 6px}
 .diff{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px}
 .diff h3{font-size:20px;margin-bottom:6px}
 .diff p{margin:0;color:var(--soft)}
+.chip{display:inline-block;border:1px solid rgba(217,181,111,.45);color:var(--gold);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.left p{margin:0}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border-radius:2px;background:var(--gold);color:var(--bg);font-weight:600;text-decoration:none}
+.proof{max-width:46em;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.proof p{margin:0}
+.proof h3{font-size:24px;margin-top:12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 
@@ -82,12 +88,400 @@ footer p{margin:0 0 6px}
 
 <header class="hero">
   <div class="left">
-    <p class="src">Summary of <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">How the Claude Code team thinks about verification</a> by Addy Osmani, November 16, 2026</p>
-    <h1>Decide what &ldquo;done&rdquo; looks like</h1>
-    <p class="lead">The Claude Code team doesn't take "done" on trust. Claude runs its change and shows the result, and people judge that evidence. Give Claude a way to check its work and you can hand it more. If you invest in only one kind of test, pick one that uses the whole feature the way a person would.</p>
+    <p class="src">Includes a summary of <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">How the Claude Code team thinks about verification</a> by Addy Osmani, November 16, 2026</p>
+    <h1>Your AI built it. Who told it to test it?</h1>
+    <p class="lead">Have you ever built an app with Claude or another AI agent, then opened it and found something broken? It's common. You told the AI to build. Often, nobody told it to test, or what to test.</p>
+    <p><span class="chip">My own tool, not from the article</span></p>
+    <p class="lead">I built <a href="https://claude.ai/artifact/5RS9LwHJy6Xhagns2SASLX">Better Build</a> to make this easy. Start with an idea, and it suggests features and turns your answers into a build prompt, split into phases. Each phase says what "done" means and suggests up to 5 tests. Change the tests, or add your own. Better Build writes the checks. You and your coding tool run them.</p>
+    <p><a class="cta" href="https://claude.ai/artifact/5RS9LwHJy6Xhagns2SASLX">Open Better Build</a></p>
+    <p class="note">Needs a Claude sign-in.</p>
   </div>
   <div class="right">
-    <h2>Set up the check once</h2>
+<style>
+.bbsim{container-type:inline-size;width:100%;max-width:560px;font:400 13px/18px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:normal;color:#f1f5f9;text-align:left}
+.bbsim *,.bbsim *::before,.bbsim *::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+.bbsim [hidden]{display:none!important}
+
+/* window */
+.bbsim .bbs-win{position:relative;height:520px;overflow:hidden;background:#0a0a0f;border:1px solid #2a2a38;border-radius:14px;box-shadow:0 18px 44px -20px rgba(0,0,0,.8);user-select:none;-webkit-user-select:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.bbsim .bbs-bar{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;background:#131319;border-bottom:1px solid #2a2a38;font-size:14px;font-weight:700}
+.bbsim .bbs-logo{width:24px;height:24px;border-radius:6px;background:#4f46e5;color:#fff;font-weight:800;line-height:24px;text-align:center}
+.bbsim .bbs-frame{position:absolute;inset:40px 0 0;padding:10px;display:flex;flex-direction:column;visibility:hidden;opacity:0;transform:translateX(14px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.bbsim .bbs-frame.bbs-show{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .3s,visibility 0s}
+.bbsim .bbs-card{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;background:#131319;border:1px solid #2a2a38;border-radius:12px;padding:11px}
+
+/* progress */
+.bbsim .bbs-meta{display:flex;justify-content:space-between;font-size:11px;line-height:14px;color:#94a3b8}
+.bbsim .bbs-track{flex:none;height:5px;margin:3px 0 7px;border-radius:9px;background:#1a1a24;overflow:hidden}
+.bbsim .bbs-fill{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#818cf8,#a78bfa)}
+.bbsim .bbs-p20{width:20%}
+.bbsim .bbs-p60{width:60%}
+
+/* text */
+.bbsim .bbs-title{font-size:16px;line-height:21px;font-weight:700;color:#f1f5f9}
+.bbsim .bbs-sub{font-size:12px;line-height:16px;color:#94a3b8}
+.bbsim .bbs-mid{text-align:center}
+.bbsim .bbs-label{display:block;font-size:11px;line-height:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8}
+.bbsim .bbs-group{display:flex;flex-direction:column;gap:3px}
+.bbsim .bbs-field{position:relative;padding:4px 9px;background:#1a1a24;border:1px solid #2a2a38;border-radius:8px;font-size:12px;line-height:16px;color:#f1f5f9;transition:border-color .25s,box-shadow .25s}
+.bbsim .bbs-field.bbs-on{border-color:#818cf8}
+.bbsim .bbs-val{display:block;opacity:0;transition:opacity .35s}
+.bbsim .bbs-val.bbs-on{opacity:1}
+.bbsim .bbs-ph{position:absolute;left:9px;right:9px;top:4px;color:#94a3b8;opacity:1;transition:opacity .2s;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bbsim .bbs-ph.bbs-on{opacity:0}
+.bbsim .bbs-rest{opacity:0}
+
+/* buttons drawn as spans */
+.bbsim .bbs-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 13px;border:1px solid #2a2a38;border-radius:9px;font-size:12px;line-height:16px;font-weight:600;color:#94a3b8;white-space:nowrap}
+.bbsim .bbs-main{background:#4f46e5;border-color:#4f46e5;color:#fff;font-weight:700}
+.bbsim .bbs-ghost{border-color:transparent}
+.bbsim .bbs-mini{width:22px;height:20px;padding:0;border-radius:5px;font-size:11px}
+.bbsim .bbs-suggest{border:1px dashed #818cf8;border-radius:99px;background:rgba(129,140,248,.1);color:#a5b0fb;transition:box-shadow .3s,color .3s,background .3s}
+.bbsim .bbs-suggest.bbs-on{box-shadow:0 0 0 4px rgba(129,140,248,.28);background:rgba(129,140,248,.2);color:#f1f5f9}
+.bbsim .bbs-nav{display:flex;justify-content:space-between;margin-top:auto;padding-top:8px;border-top:1px solid #2a2a38}
+.bbsim .bbs-row{display:flex;align-items:center;gap:6px}
+.bbsim .bbs-between{justify-content:space-between}
+.bbsim .bbs-center{justify-content:center}
+.bbsim .bbs-end{justify-content:flex-end}
+.bbsim .bbs-grow{flex:1}
+.bbsim .bbs-badge{display:inline-block;padding:1px 8px;border:1px solid rgba(129,140,248,.3);border-radius:99px;background:rgba(129,140,248,.1);color:#a5b0fb;font-size:11px;line-height:16px;font-weight:600;white-space:nowrap}
+.bbsim .bbs-grey{background:#1a1a24;border-color:#2a2a38;color:#94a3b8}
+
+/* tap ring */
+.bbsim .bbs-tap{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border:2px solid #fff;border-radius:50%;background:rgba(255,255,255,.22);opacity:0;pointer-events:none;z-index:3}
+.bbsim .bbs-tap.bbs-on{animation:bbsim-tap .8s ease-out both}
+@keyframes bbsim-tap{0%{opacity:0;transform:scale(1.7)}35%{opacity:1;transform:scale(.75)}55%{opacity:1;transform:scale(.75)}100%{opacity:0;transform:scale(1.5)}}
+
+/* 1: templates */
+.bbsim .bbs-temps{display:grid;gap:6px;padding-top:9px;border-top:1px solid #2a2a38}
+.bbsim .bbs-temp{position:relative;display:flex;align-items:center;gap:9px;padding:5px 9px;border:1px solid #2a2a38;border-radius:9px;transition:border-color .25s,background .25s}
+.bbsim .bbs-temp.bbs-on{border-color:#818cf8;background:rgba(129,140,248,.1)}
+.bbsim .bbs-icon{font-size:17px;line-height:22px}
+.bbsim .bbs-name{display:block;font-size:12px;line-height:16px;font-weight:600}
+.bbsim .bbs-desc{display:block;font-size:11px;line-height:14px;color:#94a3b8}
+.bbsim .bbs-temps-grid{display:grid;gap:6px}
+
+/* 2: features */
+.bbsim .bbs-feat{display:flex;flex-direction:column;gap:4px;padding:7px 8px;border:1px solid #2a2a38;border-radius:9px}
+.bbsim .bbs-feat .bbs-row{gap:4px}
+.bbsim .bbs-num{font-size:11px;line-height:16px;font-weight:600;color:#94a3b8}
+
+/* 3: chat */
+.bbsim .bbs-dots{display:inline-flex;gap:4px}
+.bbsim .bbs-dot{width:6px;height:6px;border-radius:50%;background:#2a2a38;transition:background .3s}
+.bbsim .bbs-dot-now{background:#818cf8}
+.bbsim .bbs-dot-now.bbs-on{background:#22c55e}
+.bbsim .bbs-chat{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;padding:10px;border:1px solid #2a2a38;border-radius:12px;overflow:hidden}
+.bbsim .bbs-msg{display:flex;gap:8px;max-width:88%;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.bbsim .bbs-msg.bbs-on{opacity:1;transform:none}
+.bbsim .bbs-me{align-self:flex-end}
+.bbsim .bbs-bot{flex:none;width:26px;height:26px;border-radius:7px;background:rgba(129,140,248,.1);font-size:13px;line-height:26px;text-align:center}
+.bbsim .bbs-bubble{padding:7px 11px;border-radius:9px;background:#1a1a24;color:#cbd5e1;font-size:13px;line-height:19px}
+.bbsim .bbs-me .bbs-bubble{background:#4f46e5;color:#fff}
+.bbsim .bbs-pop{opacity:0;transition:opacity .3s}
+.bbsim .bbs-pop.bbs-on{opacity:1}
+.bbsim .bbs-draft.bbs-on{visibility:hidden}
+
+/* 4 and 5: long text */
+.bbsim .bbs-doc{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;padding:11px;background:#1a1a24;border:1px solid #2a2a38;border-radius:9px;font-size:13px;line-height:19px;color:#cbd5e1;overflow:hidden}
+.bbsim .bbs-line{flex:none;height:7px;border-radius:9px;background:#2a2a38}
+.bbsim .bbs-w9{width:92%}
+.bbsim .bbs-w7{width:74%}
+.bbsim .bbs-w5{width:48%}
+.bbsim .bbs-mark{display:flex;flex-direction:column;gap:5px;margin:2px -5px;padding:7px 9px;border-radius:7px;border-left:3px solid transparent;transition:background .4s,border-color .4s}
+.bbsim .bbs-mark.bbs-on{background:rgba(34,197,94,.1);border-left-color:#22c55e;color:#f1f5f9}
+.bbsim .bbs-strong{font-weight:700;color:#f1f5f9}
+.bbsim .bbs-tag{font:600 12px/17px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5b0fb}
+.bbsim .bbs-tab{position:relative;padding:6px 11px;border-radius:8px;background:#1a1a24;color:#94a3b8;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap;transition:background .25s,color .25s}
+.bbsim .bbs-tab.bbs-on{background:#4f46e5;color:#fff}
+.bbsim .bbs-res{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0 2px 8px}
+.bbsim .bbs-tabs{padding-bottom:8px}
+
+/* 6: reviewer tests */
+.bbsim .bbs-tight{gap:6px;padding:7px 8px}
+.bbsim .bbs-test{display:flex;flex-direction:column;gap:4px;padding:6px 7px;border:1px solid #2a2a38;border-radius:9px}
+.bbsim .bbs-test .bbs-group{gap:2px}
+.bbsim .bbs-new{display:none;border-color:#818cf8}
+.bbsim .bbs-new.bbs-on{display:flex;animation:bbsim-in .35s ease-out both}
+@keyframes bbsim-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bbsim .bbs-swap-a.bbs-on{display:none}
+.bbsim .bbs-swap-b{display:none;color:#4ade80}
+.bbsim .bbs-swap-b.bbs-on{display:inline}
+
+/* toast */
+.bbsim .bbs-toast{position:absolute;left:50%;bottom:16px;padding:6px 15px;border:1px solid rgba(34,197,94,.5);border-radius:99px;background:#131319;box-shadow:0 10px 28px rgba(0,0,0,.6);color:#22c55e;font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;opacity:0;transform:translate(-50%,60px);transition:transform .3s,opacity .3s;z-index:4}
+.bbsim .bbs-toast.bbs-on{opacity:1;transform:translate(-50%,0)}
+.bbsim .bbs-toast-low{bottom:10px}
+
+/* outside the window */
+.bbsim .bbs-note{margin-top:10px;font-size:12px;line-height:17px;color:#a89e8a}
+.bbsim .bbs-cap{min-height:72px;margin-top:8px;font-size:16px;line-height:24px;color:#f5ecd7}
+.bbsim .bbs-cap:empty{display:none}
+.bbsim .bbs-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.bbsim button.bbs-b{display:inline-flex;align-items:center;justify-content:center;height:auto;min-height:44px;min-width:74px;padding:0 14px;border:1px solid rgba(240,230,210,.3);border-radius:4px;background:transparent;box-shadow:none;color:#f5ecd7;font:600 15px/20px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;cursor:pointer}
+.bbsim button.bbs-b:hover{background:rgba(240,230,210,.09)}
+.bbsim button.bbs-b.bbs-play{min-width:88px;background:#d9b56f;border-color:#d9b56f;color:#0f0d0a}
+.bbsim button.bbs-b.bbs-play:hover{background:#e3c283}
+.bbsim button.bbs-b[aria-disabled="true"]{opacity:.45;cursor:default}
+.bbsim button.bbs-b:focus-visible{outline:2px solid #d9b56f;outline-offset:3px}
+.bbsim .bbs-count{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:14px;color:#c8bda9;white-space:nowrap}
+.bbsim .bbs-list{margin-top:10px;padding-left:22px;font-size:15px;line-height:24px;color:#c8bda9}
+
+.bbsim.bbs-paused *{animation-play-state:paused!important}
+.bbsim.bbs-static *{animation:none!important}
+.bbsim.bbs-still *{animation:none!important;transition:none!important}
+@container (min-width:460px){
+.bbsim .bbs-temps-grid{grid-template-columns:1fr 1fr}
+.bbsim .bbs-cap{min-height:48px}
+}
+@media (prefers-reduced-motion:reduce){
+.bbsim *{animation:none!important;transition:none!important}
+}
+</style>
+
+<div class="bbsim" role="group" aria-label="Simulation of using Better Build">
+<div class="bbs-win" aria-hidden="true">
+<div class="bbs-bar"><span class="bbs-logo">B</span><span>Better Build</span></div>
+
+<div class="bbs-frame bbs-show" data-dur="6500">
+<div class="bbs-meta"><span>Step 1 of 5</span><span>20%</span></div>
+<div class="bbs-track"><span class="bbs-fill bbs-p20"></span></div>
+<div class="bbs-card">
+<div><div class="bbs-title">Let's start with the basics</div><div class="bbs-sub">Give your project a name and a short description.</div></div>
+<div class="bbs-group"><span class="bbs-label">📦 Project Name</span><div class="bbs-field" data-at="2100" data-end="3600"><span class="bbs-ph" data-at="2100">e.g. TaskFlow, BudgetBuddy, FitTracker</span><span class="bbs-val" data-at="2200">TodoFlow</span></div></div>
+<div class="bbs-group"><span class="bbs-label">📝 Short Description</span><div class="bbs-field" data-at="2400" data-end="3600"><span class="bbs-ph" data-at="2400">A brief summary of what your app does</span><span class="bbs-val" data-at="2500">A simple and elegant task management app with lists, priorities, and due dates.</span></div></div>
+<div class="bbs-temps"><span class="bbs-label">📋 Or start from a template</span>
+<div class="bbs-temps-grid"><div class="bbs-temp" data-at="1500"><span class="bbs-icon">✅</span><span><span class="bbs-name">Todo App</span><span class="bbs-desc">Task manager with lists</span></span><span class="bbs-tap" data-at="1100" data-end="1950"></span></div>
+<div class="bbs-temp"><span class="bbs-icon">💰</span><span><span class="bbs-name">Budget Tracker</span><span class="bbs-desc">Income &amp; expense tracker</span></span></div></div>
+</div>
+<div class="bbs-nav bbs-end"><span class="bbs-btn bbs-main">Next →<span class="bbs-tap" data-at="5500" data-end="6400"></span></span></div>
+</div>
+<span class="bbs-toast" data-at="2100" data-end="4700">✅ Template loaded</span>
+</div>
+
+<div class="bbs-frame" data-dur="6000">
+<div class="bbs-meta"><span>Step 3 of 5</span><span>60%</span></div>
+<div class="bbs-track"><span class="bbs-fill bbs-p60"></span></div>
+<div class="bbs-card">
+<div class="bbs-title">List your features</div>
+<div class="bbs-feat">
+<div class="bbs-row"><span class="bbs-num bbs-grow">#1</span><span class="bbs-btn bbs-mini">▼</span><span class="bbs-btn bbs-mini">✕</span></div>
+<div class="bbs-field">Task lists</div><div class="bbs-field">Create and organize task lists</div>
+<div class="bbs-row"><span class="bbs-badge">Core</span><span class="bbs-badge bbs-grey">Nice to have</span></div>
+</div>
+<div class="bbs-feat">
+<div class="bbs-row"><span class="bbs-num bbs-grow">#2</span><span class="bbs-btn bbs-mini">▲</span><span class="bbs-btn bbs-mini">▼</span><span class="bbs-btn bbs-mini">✕</span></div>
+<div class="bbs-field">Due dates &amp; reminders</div><div class="bbs-field">Set deadlines and get notified</div>
+<div class="bbs-row"><span class="bbs-badge">Core</span><span class="bbs-badge bbs-grey">Nice to have</span></div>
+</div>
+<div class="bbs-row"><span class="bbs-btn bbs-grow">＋ Add Feature</span><span class="bbs-btn bbs-suggest" data-at="1600">✨ AI Suggest</span></div>
+<div class="bbs-nav"><span class="bbs-btn bbs-ghost">← Back</span><span class="bbs-btn bbs-main">Next →<span class="bbs-tap" data-at="5000" data-end="5900"></span></span></div>
+</div>
+</div>
+
+<div class="bbs-frame" data-dur="6500">
+<div class="bbs-card">
+<div class="bbs-mid"><div class="bbs-title">Let's refine your project</div><div class="bbs-sub">I'll ask a few questions to generate a better prompt.</div></div>
+<div class="bbs-row bbs-center bbs-sub"><span>Question 1 of 5</span><span class="bbs-dots"><span class="bbs-dot bbs-dot-now" data-at="4000"></span><span class="bbs-dot"></span><span class="bbs-dot"></span><span class="bbs-dot"></span><span class="bbs-dot"></span></span></div>
+<div class="bbs-chat">
+<div class="bbs-msg" data-at="500"><span class="bbs-bot">🤖</span><span class="bbs-bubble">What should happen when a task's due date has passed?</span></div>
+<div class="bbs-msg bbs-me" data-at="4000"><span class="bbs-bubble">Mark it Overdue in red.</span></div>
+</div>
+<div class="bbs-row"><div class="bbs-field bbs-grow" data-at="1700" data-end="4000"><span class="bbs-ph" data-at="1800" data-end="4000">Type your answer...</span><span class="bbs-draft" data-at="4000" data-type="1800,1300">Mark it Overdue in red.</span></div><span class="bbs-btn">Skip</span><span class="bbs-btn bbs-main">➤<span class="bbs-tap" data-at="3400" data-end="4250"></span></span></div>
+<div class="bbs-row bbs-center"><span class="bbs-btn bbs-main bbs-pop" data-at="4300">Write the plan<span class="bbs-tap" data-at="5500" data-end="6400"></span></span></div>
+</div>
+</div>
+
+<div class="bbs-frame" data-dur="6500">
+<div class="bbs-card">
+<div class="bbs-mid"><div class="bbs-title">Your plan</div><div class="bbs-sub">Read it and change anything you want. The prompts will follow the plan you approve.</div></div>
+<div class="bbs-doc">
+<span class="bbs-line bbs-w5"></span><span class="bbs-line bbs-w9"></span><span class="bbs-line bbs-w7"></span><span class="bbs-line bbs-w9"></span>
+<div class="bbs-mark" data-at="900"><span class="bbs-strong">Success looks like</span><span>- I can add a task with a due date.</span><span data-type="1900,1500">- Late tasks show as Overdue.</span></div>
+<span class="bbs-line bbs-w5"></span><span class="bbs-line bbs-w9"></span><span class="bbs-line bbs-w7"></span>
+</div>
+<div class="bbs-row bbs-center"><span class="bbs-btn bbs-main">Approve and design screens<span class="bbs-tap" data-at="5400" data-end="6300"></span></span></div>
+</div>
+</div>
+
+<div class="bbs-frame" data-dur="6500">
+<div class="bbs-res"><span class="bbs-title">TodoFlow</span><span class="bbs-badge">Optimized for Claude Code</span></div>
+<div class="bbs-row bbs-tabs"><span class="bbs-tab" data-at="0" data-end="900">All Phases</span><span class="bbs-tab">Phase 1</span><span class="bbs-tab" data-at="900">Phase 2<span class="bbs-tap" data-at="450" data-end="1300"></span></span></div>
+<div class="bbs-card bbs-pop" data-at="1000">
+<div class="bbs-row bbs-between"><span class="bbs-row"><span class="bbs-badge">Phase 2</span><span class="bbs-strong">Due dates</span></span><span class="bbs-btn bbs-ghost">📋 Copy</span></div>
+<div class="bbs-doc">
+<span class="bbs-line bbs-w7"></span><span class="bbs-line bbs-w9"></span><span class="bbs-line bbs-w5"></span>
+<div class="bbs-mark" data-at="1900"><span class="bbs-tag">&lt;done_when&gt;</span><span>A task with a past due date shows Overdue.</span><span>Saving a task with no name shows a message.</span><span>Task lists from Phase 1 still work.</span><span class="bbs-tag">&lt;/done_when&gt;</span></div>
+<span class="bbs-line bbs-w9"></span><span class="bbs-line bbs-w7"></span>
+</div>
+</div>
+</div>
+
+<div class="bbs-frame" data-dur="8500">
+<div class="bbs-card bbs-tight">
+<div class="bbs-row bbs-between"><span class="bbs-row"><span class="bbs-badge">Phase 2</span><span class="bbs-strong">Due dates</span></span><span class="bbs-btn bbs-ghost"><span class="bbs-swap-a" data-at="6500">📋 Copy</span><span class="bbs-swap-b" data-at="6500">✅ Done</span><span class="bbs-tap" data-at="5900" data-end="6750"></span></span></div>
+<div><div class="bbs-strong">Reviewer tests</div><div class="bbs-sub">Check these after building this phase, before you start the next one.</div></div>
+<div class="bbs-test">
+<div class="bbs-row bbs-between"><span class="bbs-badge bbs-grey">Bad input</span><span class="bbs-btn bbs-mini">✕</span></div>
+<div class="bbs-group"><span class="bbs-label">Step</span><div class="bbs-field">Leave the name empty and save.</div></div>
+<div class="bbs-group"><span class="bbs-label">Expected result</span><div class="bbs-field">A message asks for a name. Nothing is saved.</div></div>
+</div>
+<div class="bbs-test bbs-new" data-at="1800">
+<div class="bbs-row bbs-between"><span class="bbs-badge">Yours</span><span class="bbs-btn bbs-mini">✕</span></div>
+<div class="bbs-group"><span class="bbs-label">Step</span><div class="bbs-field" data-at="1800" data-end="3700"><span data-type="2300,1300">Set a due date of yesterday.</span></div></div>
+<div class="bbs-group"><span class="bbs-label">Expected result</span><div class="bbs-field" data-at="3700" data-end="5500"><span data-type="3900,1300">The task shows Overdue in red.</span></div></div>
+</div>
+<div class="bbs-row"><span class="bbs-btn">+ Add test<span class="bbs-tap" data-at="1000" data-end="1800"></span></span></div>
+</div>
+<span class="bbs-toast bbs-toast-low" data-at="6500">✅ Copied!</span>
+</div>
+</div>
+
+<div class="bbs-note">Simulation, not a screen recording. Example content, some steps skipped.</div>
+<div class="bbs-cap" aria-live="off"></div>
+<div class="bbs-ctl" hidden>
+<button type="button" class="bbs-b bbs-back">Back</button>
+<button type="button" class="bbs-b bbs-play">Play</button>
+<button type="button" class="bbs-b bbs-next">Next</button>
+<span class="bbs-count">1 of 6</span>
+</div>
+<noscript>
+<ol class="bbs-list">
+<li>Start with your idea, or pick a template.</li>
+<li>List what the app should do. AI Suggest can add ideas.</li>
+<li>It asks about the gaps in your idea.</li>
+<li>You approve the plan before any prompt is written.</li>
+<li>Each phase says what "done" means, in results you can see.</li>
+<li>Add your own tests. They're copied with the prompt, so you and your coding tool can check them.</li>
+</ol>
+</noscript>
+</div>
+
+<script>
+{
+const CAPTIONS = [
+  'Start with your idea, or pick a template.',
+  'List what the app should do. AI Suggest can add ideas.',
+  'It asks about the gaps in your idea.',
+  'You approve the plan before any prompt is written.',
+  'Each phase says what "done" means, in results you can see.',
+  "Add your own tests. They're copied with the prompt, so you and your coding tool can check them."
+];
+const root = document.querySelector('.bbsim');
+const one = s => root.querySelector(s);
+const cap = one('.bbs-cap'), count = one('.bbs-count'), play = one('.bbs-play'), back = one('.bbs-back'), next = one('.bbs-next');
+
+// Each frame is a pure function of its own clock, so pausing the clock freezes everything in it.
+const frames = Array.from(root.querySelectorAll('.bbs-frame')).map(el => ({
+  el,
+  dur: +el.dataset.dur,
+  timed: Array.from(el.querySelectorAll('[data-at]')).map(n => ({ n, at: +n.dataset.at, end: n.dataset.end ? +n.dataset.end : Infinity })),
+  typed: Array.from(el.querySelectorAll('[data-type]')).map(n => {
+    const [at, ms] = n.dataset.type.split(',').map(Number), text = n.textContent;
+    const seen = document.createElement('span'), rest = document.createElement('span');
+    rest.className = 'bbs-rest'; // keeps its space, so the layout does not move while typing
+    n.textContent = '';
+    n.append(seen, rest);
+    return { at, ms, text, seen, rest, shown: -1 };
+  })
+}));
+const LAST = frames.length - 1;
+const motion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+let i = 0, t = 0, playing = false, prev = 0, raf = 0, watcher = null;
+
+const draw = () => {
+  const f = frames[i];
+  f.timed.forEach(x => x.n.classList.toggle('bbs-on', t >= x.at && t < x.end));
+  f.typed.forEach(x => {
+    const len = Math.round(x.text.length * Math.min(1, Math.max(0, (t - x.at) / x.ms)));
+    if (len === x.shown) return;
+    x.shown = len;
+    x.seen.textContent = x.text.slice(0, len);
+    x.rest.textContent = x.text.slice(len);
+  });
+};
+const ended = () => i === LAST && t >= frames[i].dur;
+const labels = () => {
+  play.textContent = playing ? 'Pause' : ended() ? 'Replay' : 'Play';
+  play.hidden = motion.matches;
+  back.setAttribute('aria-disabled', String(i === 0));
+  next.setAttribute('aria-disabled', String(i === LAST));
+  root.classList.toggle('bbs-paused', !playing);
+};
+const go = (to, time, manual) => {
+  i = to;
+  t = time;
+  // No transitions while a frame is being set up, or a replay would run them backwards.
+  root.classList.toggle('bbs-static', time > 0); // shown finished, so no entrance animation
+  root.classList.add('bbs-still');
+  draw();
+  void root.offsetWidth;
+  root.classList.remove('bbs-still');
+  frames.forEach((f, k) => f.el.classList.toggle('bbs-show', k === i));
+  cap.setAttribute('aria-live', manual ? 'polite' : 'off');
+  cap.textContent = CAPTIONS[i];
+  count.textContent = (i + 1) + ' of ' + frames.length;
+};
+const tick = now => {
+  if (!playing) return;
+  t += Math.min(100, Math.max(0, now - prev)); // a hidden tab does not skip ahead
+  prev = now;
+  if (t < frames[i].dur) draw();
+  else if (i < LAST) go(i + 1, 0, false);
+  else { t = frames[i].dur; draw(); stop(); return; }
+  raf = requestAnimationFrame(tick);
+};
+const stop = () => { playing = false; cancelAnimationFrame(raf); labels(); };
+const start = () => {
+  if (playing || motion.matches) return;
+  if (ended()) go(0, 0, false);
+  else if (t >= frames[i].dur) go(i, 0, false); // reached with Back or Next: play this frame from its start
+  playing = true;
+  prev = performance.now();
+  raf = requestAnimationFrame(tick);
+  labels();
+};
+const unwatch = () => { if (watcher) { watcher.disconnect(); watcher = null; } };
+const step = by => {
+  unwatch();
+  playing = false;
+  cancelAnimationFrame(raf);
+  const to = i + by;
+  if (to >= 0 && to <= LAST) go(to, frames[to].dur, true);
+  labels();
+};
+
+back.addEventListener('click', () => step(-1));
+next.addEventListener('click', () => step(1));
+play.addEventListener('click', () => { unwatch(); if (playing) stop(); else start(); });
+if (motion.addEventListener) motion.addEventListener('change', () => {
+  if (motion.matches) { unwatch(); stop(); go(i, frames[i].dur, false); }
+  labels();
+});
+
+one('.bbs-ctl').hidden = false;
+go(0, motion.matches ? frames[0].dur : 0, false);
+labels();
+if (!motion.matches) {
+  if ('IntersectionObserver' in window) {
+    watcher = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { unwatch(); start(); }
+    }, { threshold: 0.35 });
+    watcher.observe(one('.bbs-win'));
+  } else start();
+}
+}
+</script>
+  </div>
+</header>
+
+<section><div class="wrap">
+  <h2>What Anthropic's Claude Code team does</h2>
+  <div class="proof">
+    <p>Anthropic's Claude Code team works on the same principle. The article doesn't mention Better Build.</p>
+    <p>The Claude Code team doesn't take "done" on trust. Claude runs its change and shows the result, and people judge that evidence. Give Claude a way to check its work and you can hand it more. If you invest in only one kind of test, pick one that uses the whole feature the way a person would.</p>
+
+    <h3>Set up the check once</h3>
     <ul class="steps"><li>Open Claude Code</li><li>Your project folder</li><li>Paste, then review</li></ul>
     <p>This asks Claude to build a <code>verify</code> skill that proves the app works.</p>
     <pre id="prompt">Set up a way to check your own work in this project, based on this article: https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/
@@ -98,7 +492,7 @@ Show me the files before you save them, and ask me if you can't tell how to star
     <div class="copyrow"><button class="copy" data-for="prompt" data-done="Copied. Paste it into Claude Code." type="button">Copy setup prompt</button><span class="note" aria-live="polite"></span></div>
     <p class="note">Then type <code>/verify</code> before you accept a change.</p>
   </div>
-</header>
+</div></section>
 
 <section><div class="wrap">
   <h2>What changed</h2>
@@ -125,7 +519,7 @@ Show me the files before you save them, and ask me if you can't tell how to star
 If you can't tell what "done" means for a feature, ask me before you write the prompt.</pre>
   <div class="copyrow"><button class="copy" data-for="addon" data-done="Copied. Paste it into your chat." type="button">Copy add-on prompt</button><span class="note" aria-live="polite"></span></div>
   <p class="note">From the article: run the real thing, show proof, stop after three tries, don't dodge a failing check. From my Better Build: phases you check one at a time, "Done when", wrong input, earlier parts still working, and tests for each phase.</p>
-  <p>Want it done step by step? <a href="https://claude.ai/artifact/5RS9LwHJy6Xhagns2SASLX">Better Build</a>, my own tool, asks you about your app and writes a phased build prompt, with a "Done when" list and 3 to 5 tests you can try in each phase. It needs a Claude sign-in.</p>
+  <p><a href="https://claude.ai/artifact/5RS9LwHJy6Xhagns2SASLX">Better Build</a>, at the top, does this step by step.</p>
 </div></section>
 
 <section><div class="wrap">
